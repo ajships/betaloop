@@ -36,8 +36,13 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Public routes
-  const publicRoutes = ["/", "/login", "/signup"];
+  const publicRoutes = ["/", "/login", "/signup", "/auth/callback"];
   const isPublicRoute = publicRoutes.includes(pathname);
+
+  // Allow callback route to proceed without auth checks
+  if (pathname === "/auth/callback") {
+    return supabaseResponse;
+  }
 
   // If user is not authenticated and trying to access protected route
   if (!user && !isPublicRoute) {
@@ -68,4 +73,3 @@ export const config = {
     "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };
-
