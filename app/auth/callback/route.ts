@@ -7,7 +7,8 @@ export async function GET(request: NextRequest) {
   const code = requestUrl.searchParams.get("code");
   const tokenHash = requestUrl.searchParams.get("token_hash");
   const type = requestUrl.searchParams.get("type");
-  const next = requestUrl.searchParams.get("next") ?? "/dashboard";
+  // Redirect new users to onboarding (we'll add onboarding completion check later)
+  const next = requestUrl.searchParams.get("next") ?? "/onboarding";
 
   const cookieStore = await cookies();
   const cookiesToSet: Array<{ name: string; value: string; options?: any }> =

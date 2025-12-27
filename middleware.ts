@@ -38,6 +38,9 @@ export async function middleware(request: NextRequest) {
   // Public routes
   const publicRoutes = ["/", "/login", "/signup", "/auth/callback"];
   const isPublicRoute = publicRoutes.includes(pathname);
+  
+  // Onboarding route - requires auth but separate from dashboard
+  const isOnboardingRoute = pathname === "/onboarding";
 
   // Allow callback route to proceed without auth checks
   if (pathname === "/auth/callback") {
@@ -54,7 +57,15 @@ export async function middleware(request: NextRequest) {
   // If user is authenticated and trying to access auth pages
   if (user && (pathname === "/login" || pathname === "/signup")) {
     const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/dashboard";
+    // TODO: Check if onboarding is complete, redirect to dashboard if yes
+    redirectUrl.pathname = "/onboarding";
+    return NextResponse.redirect(redirectUrl);
+  }
+  
+  // If user is not authenticated and trying to access onboarding
+  if (!user && isOnboardingRoute) {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = "/login";
     return NextResponse.redirect(redirectUrl);
   }
 

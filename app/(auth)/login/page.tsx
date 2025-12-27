@@ -110,7 +110,8 @@ export default function LoginPage() {
       if (error) throw error;
 
       if (data.session) {
-        router.push("/dashboard");
+        // Redirect to onboarding for new users (we'll add completion check later)
+        router.push("/onboarding");
         router.refresh();
       }
     } catch (err) {
